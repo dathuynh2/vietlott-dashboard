@@ -84,13 +84,13 @@ footer .wrap>p:last-child{opacity:.85;margin:0;max-width:760px;margin-inline:aut
 <body>
 <header class="band"><div class="wrap hd"><div>
 <h1>DỰ ĐOÁN KẾT QUẢ <em>VIETLOTT</em></h1>
-</div>
+<p class="sub upd"></p></div>
 <nav role="tablist" id="tabs"></nav>
 </div></header>
 <main class="band"><div class="wrap" id="view"></div></main>
 <footer class="band"><div class="wrap">
-<p class="by">Design by <b>Danny</b></p>
-<p>Trang thống kê cá nhân, không phải trang chính thức của Vietlott. Nguồn: kết quả công bố của Vietlott, lấy qua bộ dữ liệu mở <a href="https://github.com/vietvudanh/vietlott-data">vietlott-data</a>.<span id="upd"></span> Gợi ý bộ số chỉ là tham khảo thống kê: mỗi kỳ quay là ngẫu nhiên và độc lập, số về nhiều trong quá khứ không làm tăng khả năng trúng.</p>
+<p class="by">Design by <b>Danny</b> · <span class="upd"></span></p>
+<p>Không phải trang chính thức của Vietlott.</p>
 </div></footer>
 <script>
 {
@@ -104,7 +104,7 @@ const ball = (n, x) => `<span class="b${x ? ' x' : ''}">${esc(p2(n))}</span>`;
 const balls = (arr, x) => `<span class="balls">${arr.map(n => ball(n)).join('')}${x != null ? ball(x, 1) : ''}</span>`;
 const xName = g => g.extra === 'special' ? 'số đặc biệt' : g.extra === 'bonus' ? 'số đặc biệt' : '';
 
-document.getElementById('upd').textContent = ` Cập nhật lúc ${D.updated}.`;
+for (const e of document.querySelectorAll('.upd')) e.textContent = `Cập nhật: ${D.updated}`;
 const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.games.map(g => { const src = (D.logos || {})[g.key]; return `<button role="tab" data-k="${esc(g.key)}" aria-selected="false" aria-label="${esc(g.name)}" title="${esc(g.name)}">${src && src.startsWith('data:image/png;base64,') ? `<img src="${src}" alt="${esc(g.name)}">` : `<b>${esc(g.name)}</b>`}</button>`; }).join('');
 
