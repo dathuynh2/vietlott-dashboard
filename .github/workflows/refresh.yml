@@ -1,0 +1,20 @@
+name: Làm mới dữ liệu hằng ngày
+on:
+  schedule:
+    - cron: "40 0 * * *"   # 07:40 giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I build.py
+      - name: Commit nếu có dữ liệu mới
+        run: |
+          git config user.name "vietlott-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add out/index.html
+          git diff --cached --quiet || git commit -m "Cập nhật dữ liệu $(date -u +%F)"
+          git push

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DỰ ĐOÁN KẾT QUẢ VIETLOTT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.38' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23ff8a95'/%3E%3Cstop offset='.55' stop-color='%23f2142c'/%3E%3Cstop offset='1' stop-color='%23a0000f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='%23ffc400' stroke-width='4'/%3E%3Cellipse cx='25' cy='17' rx='12' ry='6' fill='%23fff' opacity='.6'/%3E%3Ctext x='32' y='44' font-family='Times New Roman,serif' font-weight='700' font-size='30' fill='%23fff' text-anchor='middle'%3E90%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Bảng thống kê kết quả xổ số Vietlott 90 ngày gần nhất cho Lotto 5/35, Mega 6/45 và Power 6/55, chia theo tab. Mỗi tab có danh sách kết quả, tần suất từng số giảm dần, top 10 bộ ba và cặp số về cùng nhau, cùng hàng gợi ý bộ số tham khảo. Giao diện bóng số tròn, dữ liệu làm mới hằng ngày.">
+<style>
+/* VOICE: friendly, warm, easy to scan, like a lucky-draw results board.
+   IDEA: a festive red-and-gold results sheet, drawn balls as the marks.
+   PICTURE: the prediction row of glossy red balls with a gold special ball.
+   COLOUR and TYPE: red header and accents, gold highlights, white cards; Helvetica, tabular figures.
+   LAYOUT: red title band with pill tabs, prediction row, then three columns (results, frequency, triples over pairs). */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f0,#1a0d0e);--card:light-dark(#fff,#261416);--ink:light-dark(#2b1416,#f6e9e6);--mute:light-dark(#7a5c5a,#c2a5a1);--line:light-dark(#f3dfd8,#3d2326);--red:#d0021b;--gold:#f7b500;--ac:#d0021b;--acs:light-dark(#fde3e3,#4a1a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-g=lotto-535]{--ac:#2e9e3a;--acs:light-dark(#e0f3e2,#163a1b)}
+[data-g=power-655]{--ac:#e07b00;--acs:light-dark(#fdebd3,#40280a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+header.band{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#e30613,#b0001a 70%);color:#fff;padding-block:8px;border-bottom:4px solid var(--gold);box-shadow:0 4px 12px -6px #0007}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1{font-size:clamp(18px,2.2vw,26px);line-height:1.1;margin:0 0 2px;font-weight:800;white-space:nowrap}
+.sub{margin:0;opacity:.9;font-size:12px;line-height:1.35}
+h1 em{font-style:normal;color:var(--gold)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:0 1 480px}
+nav button{font:inherit;cursor:pointer;display:grid;place-items:center;height:54px;padding:4px 10px;border:3px solid transparent;border-radius:14px;background:#fff;box-shadow:0 6px 14px -8px #0008;opacity:.82;transition:transform .15s,opacity .15s}
+nav button:hover{transform:translateY(-1px);opacity:1}
+nav button[aria-selected=true]{opacity:1;border-color:var(--gold);box-shadow:0 0 0 3px #fff6,0 8px 18px -8px #000a}
+nav button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav img{max-width:100%;max-height:42px;object-fit:contain;display:block}
+.find{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px -10px #b0001a40}
+.pred .card{border-top:4px solid var(--gold)}
+h2{font-size:17px;margin:0 0 10px;font-weight:700}
+h2 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.pred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.set{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set .lab{width:22px;font-weight:800;color:var(--ac)}
+.set .note{flex-basis:100%;font-size:13px;color:var(--mute);margin:-2px 0 0 32px}
+.balls{display:flex;gap:6px;flex-wrap:wrap}
+.b{--s:40px;--c:var(--ac);position:relative;isolation:isolate;width:calc(var(--s)*.92);height:var(--s);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--s)*.46)/1 "Times New Roman",Times,Georgia,serif;letter-spacing:-.5px;color:#fff;text-shadow:0 1px 2px #0008;border:calc(var(--s)*.07) solid transparent;background:radial-gradient(circle at 50% 115%,color-mix(in srgb,var(--c) 55%,#fff) 0,transparent 45%) padding-box,radial-gradient(circle at 38% 28%,color-mix(in srgb,var(--c) 40%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 60%,#000)) padding-box,linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,#fff),color-mix(in srgb,var(--c) 70%,#000)) border-box;box-shadow:0 3px 6px -1px #0006;flex:none}
+.b::before{content:"";position:absolute;left:16%;top:6%;width:56%;height:32%;border-radius:50%;background:linear-gradient(#ffffffd0,#fff0);z-index:-1}
+.b.x{--c:#f2a900;color:#3d1600;text-shadow:0 1px 0 #fff9}
+.sm .b{--s:28px}
+.warn{font-size:13px;color:var(--mute);margin:0 0 18px;padding:8px 12px;background:light-dark(#fff3cd,#3a2d0a);border-radius:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:14px}
+.scrl{overflow-y:auto;max-height:660px;margin:0 -8px;padding:0 8px}
+.res{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res .d{width:84px;flex:none;font-size:13px;line-height:1.3}
+.res .d b{display:block;font-size:14px}
+.res .d span{color:var(--mute)}
+.fr{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px;padding:3px 0}
+.fr .n{font-weight:800;text-align:right}
+.fr .bar{height:14px;background:var(--acs);border-radius:7px;overflow:hidden}
+.fr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gold));border-radius:7px}
+.fr:nth-child(-n+5) .n{color:var(--ac)}
+.fr .c{text-align:right;font-size:14px;color:var(--mute)}
+.xs{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.xs span{display:flex;align-items:center;gap:4px}
+.xs .b{--s:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+tr:first-child td{border-top:0}
+td.r{width:24px;color:var(--mute);font-size:13px}
+td.c{text-align:right;white-space:nowrap;font-weight:700}
+td.c small{font-weight:400;color:var(--mute)}
+footer{background:linear-gradient(135deg,#e30613,#b0001a 70%);color:#fff;font-size:13px;border-top:5px solid var(--gold);text-align:center}
+footer a{color:inherit}
+footer .by{font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:.3px}
+footer .by b{color:var(--gold)}
+footer .wrap>p:last-child{opacity:.85;margin:0;max-width:760px;margin-inline:auto}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.pred,.grid,.grid>.col:last-child{grid-template-columns:minmax(0,1fr)}.b{--s:34px}.scrl{max-height:460px}.hd{flex-direction:column;align-items:stretch;gap:6px}.sub{font-size:11px}nav{gap:6px;flex:none}nav button{height:46px;padding:3px 6px;border-radius:12px}nav img{max-height:36px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hd"><div>
+<h1>DỰ ĐOÁN KẾT QUẢ <em>VIETLOTT</em></h1>
+<p class="sub"><b>Thống kê 90 ngày gần nhất</b> · trang cá nhân, không phải trang chính thức của Vietlott · <span id="upd">Đang tải dữ liệu…</span></p></div>
+<nav role="tablist" id="tabs"></nav>
+</div></header>
+<main class="band"><div class="wrap" id="view"></div></main>
+<footer class="band"><div class="wrap">
+<p class="by">Design by <b>Danny</b></p>
+<p>Trang thống kê cá nhân, không phải trang chính thức của Vietlott. Nguồn: kết quả công bố của Vietlott, lấy qua bộ dữ liệu mở <a href="https://github.com/vietvudanh/vietlott-data">vietlott-data</a>. Dữ liệu tính đến thời điểm ghi ở đầu trang. Gợi ý bộ số chỉ là tham khảo thống kê: mỗi kỳ quay là ngẫu nhiên và độc lập, số về nhiều trong quá khứ không làm tăng khả năng trúng.</p>
+</div></footer>
+<script>
+{
+const D = /*__DATA__*/null;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2, '0');
+const dmy = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
+const dm = s => { const [,m,d] = s.split('-'); return `${d}/${m}`; };
+const wd = s => ['CN','T2','T3','T4','T5','T6','T7'][new Date(s + 'T12:00:00').getDay()];
+const ball = (n, x) => `<span class="b${x ? ' x' : ''}">${esc(p2(n))}</span>`;
+const balls = (arr, x) => `<span class="balls">${arr.map(n => ball(n)).join('')}${x != null ? ball(x, 1) : ''}</span>`;
+const xName = g => g.extra === 'special' ? 'số đặc biệt' : g.extra === 'bonus' ? 'số đặc biệt' : '';
+
+document.getElementById('upd').textContent = `Cập nhật lúc ${D.updated} (giờ VN) · gợi ý cho ngày ${dmy(D.today)}`;
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = D.games.map(g => { const src = (D.logos || {})[g.key]; return `<button role="tab" data-k="${esc(g.key)}" aria-selected="false" aria-label="${esc(g.name)}" title="${esc(g.name)}">${src && src.startsWith('data:image/png;base64,') ? `<img src="${src}" alt="${esc(g.name)}">` : `<b>${esc(g.name)}</b>`}</button>`; }).join('');
+
+function predCard(title, sub, sets, g) {
+  return `<div class="card"><h2>${title}<small>${sub}</small></h2>${sets.map((s, i) =>
+    `<div class="set"><span class="lab">${i + 1}</span>${balls(s.main, s.x)}<span class="note">${esc(s.note)}</span></div>`).join('')}</div>`;
+}
+
+function render(key) {
+  const g = D.games.find(x => x.key === key) || D.games[0];
+  document.body.dataset.g = g.key;
+  for (const b of tabs.children) b.setAttribute('aria-selected', b.dataset.k === g.key);
+  const top = g.freq[0], low = g.freq[g.freq.length - 1], max = top[1] || 1;
+  const pairNote = g.extra ? `${g.pk} số chính + 1 ${xName(g)}` : `bộ ${g.pk} số`;
+  const xs = g.extra ? `<div class="xs"><b style="width:100%;color:var(--ink)">Tần suất số đặc biệt ${g.extra === 'special' ? '(1–12)' : '(chỉ các số đã về)'}</b>${g.xfreq.map(([n, c]) => `<span>${ball(n, 1)}${c}</span>`).join('')}</div>` : '';
+  const hasX = g.extra != null;
+  document.getElementById('view').innerHTML = `
+    <p class="find">Số về nhiều nhất ${esc(g.name)} trong 90 ngày là ${p2(top[0])} (${top[1]} lần); ít nhất là ${p2(low[0])} (${low[1]} lần).</p>
+    <p class="meta">${g.draws.length} kỳ quay từ ${dmy(g.start)} đến ${dmy(g.last)} · kỳ mới nhất #${esc(g.draws[0].id)}${hasX ? ` · bóng vàng là ${xName(g)}` : ''}${g.extra === 'bonus' ? ', không tính vào tần suất, cặp và bộ 3 số chính' : ''}</p>
+    <div class="pred">
+      ${predCard('Dự đoán theo tần suất', pairNote, g.predFreq, g)}
+      ${predCard('Dự đoán theo cặp và bộ 3', pairNote, g.predCombo, g)}
+    </div>
+    <p class="warn">Chỉ để tham khảo: mỗi kỳ quay là ngẫu nhiên, các bộ số trên không làm tăng xác suất trúng.</p>
+    <div class="grid">
+      <section class="card"><h2>Kết quả 90 ngày<small>${g.draws.length} kỳ, mới nhất trên cùng</small></h2>
+        <div class="scrl sm">${g.draws.map(d => `<div class="res"><div class="d"><b>${wd(d.date)} ${dm(d.date)}</b><span>#${esc(d.id)}</span></div>${balls(d.main, d.x)}</div>`).join('')}</div></section>
+      <section class="card"><h2>Tần suất từng số<small>nhiều → ít</small></h2>${xs}
+        <div class="scrl">${g.freq.map(([n, c]) => `<div class="fr"><span class="n">${p2(n)}</span><span class="bar"><i style="width:${(c / max * 100).toFixed(1)}%"></i></span><span class="c">${c}</span></div>`).join('')}</div></section>
+      <div class="col">
+        <section class="card"><h2>Top 10 bộ 3 số<small>về cùng một kỳ</small></h2><table class="sm">${g.triples.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
+        <section class="card"><h2>Top 10 cặp số<small>về cùng một kỳ</small></h2><table class="sm">${g.pairs.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
+      </div>
+    </div>`;
+}
+
+const route = () => render(location.hash.slice(1));
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { location.hash = b.dataset.k; } });
+tabs.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const bs = [...tabs.children], i = bs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); location.hash = n.dataset.k;
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
