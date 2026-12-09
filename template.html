@@ -109,8 +109,8 @@ const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.games.map(g => { const src = (D.logos || {})[g.key]; return `<button role="tab" data-k="${esc(g.key)}" aria-selected="false" aria-label="${esc(g.name)}" title="${esc(g.name)}">${src && src.startsWith('data:image/png;base64,') ? `<img src="${src}" alt="${esc(g.name)}">` : `<b>${esc(g.name)}</b>`}</button>`; }).join('');
 
 function predCard(title, sub, sets, g) {
-  return `<div class="card"><h2>${title}</h2>${sets.map((s, i) =>
-    `<div class="set"><span class="lab">${i + 1}</span>${balls(s.main, s.x)}</div>`).join('')}</div>`;
+  return `<div class="card"><h2>${title}<small>${sub}</small></h2>${sets.map((s, i) =>
+    `<div class="set"><span class="lab">${i + 1}</span>${balls(s.main, s.x)}<span class="note">${esc(s.note)}</span></div>`).join('')}</div>`;
 }
 
 function render(key) {
@@ -122,18 +122,21 @@ function render(key) {
   const xs = g.extra ? `<div class="xs"><b style="width:100%;color:var(--ink)">Tần suất số đặc biệt ${g.extra === 'special' ? '(1–12)' : '(chỉ các số đã về)'}</b>${g.xfreq.map(([n, c]) => `<span>${ball(n, 1)}${c}</span>`).join('')}</div>` : '';
   const hasX = g.extra != null;
   document.getElementById('view').innerHTML = `
+    <p class="find">Số về nhiều nhất ${esc(g.name)} trong 90 ngày là ${p2(top[0])} (${top[1]} lần); ít nhất là ${p2(low[0])} (${low[1]} lần).</p>
+    <p class="meta">${g.draws.length} kỳ quay từ ${dmy(g.start)} đến ${dmy(g.last)} · kỳ mới nhất #${esc(g.draws[0].id)}${hasX ? ` · bóng vàng là ${xName(g)}` : ''}${g.extra === 'bonus' ? ', không tính vào tần suất, cặp và bộ 3 số chính' : ''}</p>
     <div class="pred">
       ${predCard('Dự đoán theo tần suất', pairNote, g.predFreq, g)}
       ${predCard('Dự đoán theo cặp và bộ 3', pairNote, g.predCombo, g)}
     </div>
+    <p class="warn">Chỉ để tham khảo: mỗi kỳ quay là ngẫu nhiên, các bộ số trên không làm tăng xác suất trúng.</p>
     <div class="grid">
-      <section class="card"><h2>Kết quả</h2>
+      <section class="card"><h2>Kết quả 90 ngày<small>${g.draws.length} kỳ, mới nhất trên cùng</small></h2>
         <div class="scrl sm">${g.draws.map(d => `<div class="res"><div class="d"><b>${wd(d.date)} ${dm(d.date)}</b><span>#${esc(d.id)}</span></div>${balls(d.main, d.x)}</div>`).join('')}</div></section>
-      <section class="card"><h2>Tần suất từng số</h2>${xs}
+      <section class="card"><h2>Tần suất từng số<small>nhiều → ít</small></h2>${xs}
         <div class="scrl">${g.freq.map(([n, c]) => `<div class="fr"><span class="n">${p2(n)}</span><span class="bar"><i style="width:${(c / max * 100).toFixed(1)}%"></i></span><span class="c">${c}</span></div>`).join('')}</div></section>
       <div class="col">
-        <section class="card"><h2>Top 10 bộ 3 số</h2><table class="sm">${g.triples.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
-        <section class="card"><h2>Top 10 cặp số</h2><table class="sm">${g.pairs.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
+        <section class="card"><h2>Top 10 bộ 3 số<small>về cùng một kỳ</small></h2><table class="sm">${g.triples.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
+        <section class="card"><h2>Top 10 cặp số<small>về cùng một kỳ</small></h2><table class="sm">${g.pairs.map(([t, c], i) => `<tr><td class="r">${i + 1}</td><td>${balls(t)}</td><td class="c">${c} <small>lần</small></td></tr>`).join('')}</table></section>
       </div>
     </div>`;
 }
