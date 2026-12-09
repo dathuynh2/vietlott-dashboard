@@ -12,8 +12,8 @@
    PICTURE: the prediction row of glossy red balls with a gold special ball.
    COLOUR and TYPE: red header and accents, gold highlights, white cards; Helvetica, tabular figures.
    LAYOUT: red title band with pill tabs, prediction row, then three columns (results, frequency, triples over pairs). */
-:root{color-scheme:light dark;--bg:light-dark(#fff6f0,#1a0d0e);--card:light-dark(#fff,#261416);--ink:light-dark(#2b1416,#f6e9e6);--mute:light-dark(#7a5c5a,#c2a5a1);--line:light-dark(#f3dfd8,#3d2326);--red:#d0021b;--gold:#f7b500;--ac:#e8001c;--acs:light-dark(#fde3e3,#4a1a1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff6f0,#1a0d0e);--card:light-dark(#fff,#261416);--ink:light-dark(#2b1416,#f6e9e6);--mute:light-dark(#7a5c5a,#c2a5a1);--line:light-dark(#f3dfd8,#3d2326);--red:#d0021b;--gold:#f7b500;--ac:#e8001c;--acs:light-dark(#fde3e3,#4a1a1f)}
+:root,:root[data-theme=dark]{color-scheme:light}
 [data-g=lotto-535]{--ac:#00a83a;--acs:light-dark(#e0f3e2,#163a1b)}
 [data-g=power-655]{--ac:#ff7a00;--acs:light-dark(#fdebd3,#40280a)}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +78,7 @@ footer .by{font-size:14px;font-weight:700;margin:0 0 2px}
 footer .by b{color:var(--gold)}
 footer .wrap>p:last-child{opacity:.85;margin:0;max-width:760px;margin-inline:auto}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:700px){.pred,.grid,.grid>.col:last-child{grid-template-columns:minmax(0,1fr)}.b{--s:34px}.scrl{max-height:460px}.hd{flex-direction:column;align-items:stretch;gap:6px}.sub{font-size:11px}nav{gap:6px;flex:none}nav button{height:46px;padding:3px 6px;border-radius:12px}nav img{max-height:36px}}
+@media(max-width:700px){.pred,.grid,.grid>.col:last-child{grid-template-columns:minmax(0,1fr)}.b{--s:34px}.sm .b{--s:27px}.res .d{width:62px}.res{gap:6px}.card{padding:14px 12px}.scrl{max-height:460px}.pred .b{--s:36px}.hd{flex-direction:column;align-items:stretch;gap:6px}.sub{font-size:11px}nav{gap:6px;flex:none}nav button{height:46px;padding:3px 6px;border-radius:12px}nav img{max-height:36px}}
 </style>
 </head>
 <body>
