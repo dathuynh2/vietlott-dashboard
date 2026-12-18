@@ -94,7 +94,8 @@ footer .wrap>p:last-child{opacity:.85;margin:0;max-width:760px;margin-inline:aut
 </div></footer>
 <script>
 {
-const D = /*__DATA__*/null;
+let D = /*__DATA__*/null;
+const DATA_URL = 'https://raw.githubusercontent.com/dathuynh2/vietlott-dashboard/data/data.json';
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2 = n => String(n).padStart(2, '0');
 const dmy = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
@@ -104,7 +105,8 @@ const ball = (n, x) => `<span class="b${x ? ' x' : ''}">${esc(p2(n))}</span>`;
 const balls = (arr, x) => `<span class="balls">${arr.map(n => ball(n)).join('')}${x != null ? ball(x, 1) : ''}</span>`;
 const xName = g => g.extra === 'special' ? 'số đặc biệt' : g.extra === 'bonus' ? 'số đặc biệt' : '';
 
-for (const e of document.querySelectorAll('.upd')) e.textContent = `Cập nhật: ${D.updated}`;
+const setUpd = () => { for (const e of document.querySelectorAll('.upd')) e.textContent = `Cập nhật: ${D.updated}`; };
+setUpd();
 const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.games.map(g => { const src = (D.logos || {})[g.key]; return `<button role="tab" data-k="${esc(g.key)}" aria-selected="false" aria-label="${esc(g.name)}" title="${esc(g.name)}">${src && src.startsWith('data:image/png;base64,') ? `<img src="${src}" alt="${esc(g.name)}">` : `<b>${esc(g.name)}</b>`}</button>`; }).join('');
 
@@ -150,6 +152,11 @@ tabs.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', route);
 route();
+// Lấy số mới nhất từ GitHub (không cần deploy lại trang)
+fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(n => {
+  if (!n || !Array.isArray(n.games) || n.updated === D.updated) return;
+  n.logos = D.logos; D = n; setUpd(); route();
+}).catch(() => {});
 }
 </script>
 </body>

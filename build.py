@@ -125,6 +125,8 @@ def main():
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     out = os.path.join(HERE, "out", "index.html")
     open(out, "w", encoding="utf-8").write(tpl.replace("/*__DATA__*/null", js))
+    slim = {k: v for k, v in data.items() if k != "logos"}
+    open(os.path.join(HERE, "out", "data.json"), "w", encoding="utf-8").write(json.dumps(slim, ensure_ascii=False, separators=(",", ":")))
     for gm in data["games"]:
         print(gm["name"], len(gm["draws"]), "kỳ", gm["start"], "→", gm["last"])
     print("wrote", out)
