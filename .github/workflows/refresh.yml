@@ -9,17 +9,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: refresh
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 -I build.py
@@ -30,14 +25,3 @@ jobs:
           cd /tmp/d && git init -q -b data && git add data.json
           git -c user.name=vietlott-bot -c user.email=actions@users.noreply.github.com commit -q -m "Dữ liệu $(date -u +%FT%TZ)"
           git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
-      # GitHub Pages: bản đầy đủ, miễn phí, không giới hạn lượt cập nhật
-      - uses: actions/configure-pages@v5
-        id: pages
-        continue-on-error: true   # chưa bật Pages trong Settings thì bỏ qua
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.pages.outcome == 'success'
-        with:
-          path: out
-      - id: deploy
-        if: steps.pages.outcome == 'success'
-        uses: actions/deploy-pages@v4
